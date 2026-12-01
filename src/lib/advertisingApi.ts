@@ -272,15 +272,6 @@ export async function fetchAdvertBySlug(slug: string): Promise<Advert | null> {
   return data ? mapAdvert(data) : null;
 }
 
-// Public analytics: count a detail-page view / a "view on social" click.
-// Best-effort — failures are swallowed so they never break the page.
-export async function trackAdvertView(slug: string): Promise<void> {
-  try { await supabase.rpc('track_advert_view', { p_slug: slug }); } catch { /* ignore */ }
-}
-export async function trackAdvertClick(id: string): Promise<void> {
-  try { await supabase.rpc('track_advert_click', { p_id: id }); } catch { /* ignore */ }
-}
-
 export interface AdvertAnalyticsSummary {
   viewsTotal: number;
   clicksTotal: number;
@@ -568,13 +559,6 @@ export async function fetchAllCampaigns(): Promise<AdCampaign[]> {
   return (data ?? []).map(mapCampaign);
 }
 
-// Reach summary keyed by campaign id: member count + summed views/clicks.
-export async function fetchCampaignReach(): Promise<Record<string, CampaignReach>> {
-  const { data, error } = await supabase.rpc('get_campaign_reach');
-  if (error) throw error;
-  return (data ?? {}) as Record<string, CampaignReach>;
-}
-
 export interface CreateCampaignInput {
   name: string;
   businessName?: string;
@@ -680,19 +664,6 @@ export async function updateAdCampaign(
     .single();
   if (error) throw error;
   return mapCampaign(data);
-}
-
-// Pause/resume a campaign. Pausing archives its still-live creatives; resuming
-// re-lives them — so a paused campaign disappears from the site regardless of
-// its window, and the RLS window handles start/end automatically.
-export async function setCampaignStatus(id: string, status: CampaignStatus): Promise<void> {
-  const { error } = await supabase.from('ad_campaigns').update({ status, updated_at: new Date().toISOString() }).eq('id', id);
-  if (error) throw error;
-  if (status === 'paused') {
-    await supabase.from('adverts').update({ status: 'archived' }).eq('campaign_id', id).eq('status', 'live');
-  } else if (status === 'active') {
-    await supabase.from('adverts').update({ status: 'live' }).eq('campaign_id', id).eq('status', 'archived');
-  }
 }
 
 export async function reviewCampaign(id: string, decision: 'approved' | 'rejected', rejectionReason?: string): Promise<void> {

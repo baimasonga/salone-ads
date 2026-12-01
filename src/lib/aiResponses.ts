@@ -1,16 +1,3 @@
-export function parseJsonArrayLoose(raw: string): any[] | null {
-  if (!raw) return null;
-  let cleaned = raw.trim();
-  const fenceMatch = cleaned.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
-  if (fenceMatch) cleaned = fenceMatch[1].trim();
-  try {
-    const parsed = JSON.parse(cleaned);
-    return Array.isArray(parsed) ? parsed : null;
-  } catch {
-    return null;
-  }
-}
-
 export function parseJsonObjectLoose(raw: string): Record<string, any> | null {
   if (!raw) return null;
   let cleaned = raw.trim();
@@ -39,12 +26,4 @@ export function localProcurementAssist(mode: string, text: string, sectorNames?:
     return match || "General";
   }
   return `[LOCAL GUIDANCE] This tender is asking qualified businesses to submit a bid. Read the deadline, eligibility, and submission instructions carefully, and reach out to the buyer's contact if anything is unclear before you apply. (AI summary unavailable — configure GEMINI_API_KEY for full explanations.)`;
-}
-
-
-export function validCampaignDateRange(start: string, end: string): boolean {
-  const validDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value)
-    && Number.isFinite(Date.parse(value))
-    && new Date(value).toISOString().slice(0, 10) === value;
-  return validDate(start) && validDate(end) && start <= end;
 }

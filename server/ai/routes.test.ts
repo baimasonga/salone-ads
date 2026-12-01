@@ -16,15 +16,8 @@ beforeEach(async () => {
 afterEach(async () => { vi.unstubAllEnvs(); await new Promise<void>(resolve => server.close(() => resolve())); });
 const post = (route: string, body: unknown) => fetch(base + route, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 describe('AI without a configured provider', () => {
-  it.each([
-    ['generate', { prompt: 'Campaign', option: 'captions' }],
-    ['generate', { prompt: 'Campaign', option: 'brief' }],
-    ['lead-followup', { leadName: 'Customer', channel: 'email' }],
-    ['content-plan', { campaignName: 'Campaign', startDate: '2026-10-01', endDate: '2026-10-31' }],
-  ])('returns an actionable unavailable error for %s instead of invented output', async (route, body) => {
-    const response = await post(route, body); const result = await response.json();
-    expect(response.status).toBe(503); expect(result.error.code).toBe('AI_UNAVAILABLE');
-    expect(result.items).toBeUndefined(); expect(result.text).toBeUndefined();
+  it.each(['generate', 'lead-followup', 'content-plan'])('no longer registers the retired %s endpoint', async (route) => {
+    expect((await post(route, { prompt: 'Campaign' })).status).toBe(404);
   });
   it('retains a narrow advert draft based only on the supplied text', async () => {
     const response = await post('advert-copy', { subject: 'Office supplies.', description: 'Contact us for prices.' });
@@ -38,8 +31,5 @@ describe('AI without a configured provider', () => {
   it('does not fabricate a sector match', async () => {
     const response = await post('procurement-assist', { mode: 'suggest_sector', text: 'Unclassified work', sectorNames: ['Agriculture', 'Construction'] });
     expect(await response.json()).toEqual({ text: 'General' });
-  });
-  it('rejects reversed dates before provider work', async () => {
-    expect((await post('content-plan', { campaignName: 'Campaign', startDate: '2026-10-31', endDate: '2026-10-01' })).status).toBe(400);
   });
 });

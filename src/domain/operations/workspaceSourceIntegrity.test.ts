@@ -39,8 +39,16 @@ describe('workspace source integrity', () => {
   it('retains early, middle and late workspace implementations', () => {
     expect(delegatedRoutes).toContain("activeTab === 'notifications'");
     expect(delegatedRoutes).toContain("activeTab === 'campaign-builder'");
-    expect(workspaceSource).toContain("activeTab === 'admin'");
+    expect(workspaceSource).toContain("activeTab === 'team'");
     expect(workspaceSource).toContain('Workspace Pending Initialization');
+  });
+
+  it('keeps the retired marketing-suite screens out of the workspace', () => {
+    for (const tab of ['content', 'calendar', 'media', 'audiences', 'social', 'analytics', 'leads', 'brandkit', 'admin']) {
+      expect(workspaceSource).not.toContain(`activeTab === '${tab}'`);
+    }
+    expect(workspaceSource).not.toContain('/api/gemini/generate');
+    expect(workspaceSource).not.toContain('/api/gemini/lead-followup');
   });
 
   it('retains active implementations without enforcing obsolete code volume', () => {

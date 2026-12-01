@@ -15,10 +15,3 @@ export async function fetchQuotaSnapshot(orgId: string): Promise<QuotaSnapshot[]
   }));
 }
 
-export async function setQuotaOverride(orgId: string, featureKey: string, limitValue: number, reason: string): Promise<void> {
-  const { error } = await supabase.rpc('set_org_quota_override', {
-    p_org_id: orgId, p_feature_key: featureKey, p_limit_value: limitValue, p_reason: reason,
-  });
-  if (error) throw error;
-}
-

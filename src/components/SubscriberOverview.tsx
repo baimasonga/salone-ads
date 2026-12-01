@@ -1,4 +1,4 @@
-import { BarChart3, CheckCircle2, CreditCard, Megaphone, Plus, Target } from 'lucide-react';
+import { BarChart3, CalendarClock, CheckCircle2, CreditCard, Megaphone, PencilLine, Plus, Target } from 'lucide-react';
 import type { Organization } from '../types';
 import { getSubscriberType } from '../domain/subscriptions/subscriberTypes';
 
@@ -17,10 +17,17 @@ export function SubscriberAccessBanner({ organization, access, onNavigate }: { o
   </div>;
 }
 
+export interface AdvertiserOverviewMetrics {
+  activeCampaigns: number;
+  upcomingCampaigns: number;
+  planningCampaigns: number;
+  completedCampaigns: number;
+}
+
 export function AdvertisingSubscriberOverview({ organization, access, metrics, onNavigate }: {
   organization: Organization;
   access: SubscriberAccessSummary | null;
-  metrics: { activeCampaigns: number; publishedContent: number; activeLeads: number; trackedClicks: number };
+  metrics: AdvertiserOverviewMetrics;
   onNavigate: (tab: string) => void;
 }) {
   const active = access?.status === 'active';
@@ -34,9 +41,9 @@ export function AdvertisingSubscriberOverview({ organization, access, metrics, o
     </section>
     <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[
       { label: 'Active campaigns', value: metrics.activeCampaigns, icon: Megaphone },
-      { label: 'Published content', value: metrics.publishedContent, icon: CheckCircle2 },
-      { label: 'Active leads', value: metrics.activeLeads, icon: Target },
-      { label: 'Tracked clicks', value: metrics.trackedClicks, icon: BarChart3 },
+      { label: 'Approved or scheduled', value: metrics.upcomingCampaigns, icon: CalendarClock },
+      { label: 'In planning', value: metrics.planningCampaigns, icon: PencilLine },
+      { label: 'Completed campaigns', value: metrics.completedCampaigns, icon: CheckCircle2 },
     ].map(({label,value,icon:Icon}) => <div key={label} className="border-2 border-slate-950 bg-white p-5"><Icon className="h-5 w-5 text-amber-600"/><p className="mt-3 font-display text-3xl font-extrabold">{value}</p><p className="text-xs uppercase text-slate-500">{label}</p></div>)}</section>
     <section className="grid gap-4 md:grid-cols-2"><button onClick={() => onNavigate('campaign-performance')} className="border-2 border-slate-950 bg-white p-5 text-left"><BarChart3 className="h-5 w-5 text-emerald-600"/><h3 className="mt-3 font-display text-lg font-extrabold">Campaign performance</h3><p className="mt-1 text-sm text-slate-500">Review delivery, reach and response activity.</p></button><button onClick={() => onNavigate('billing')} className="border-2 border-slate-950 bg-white p-5 text-left"><CreditCard className="h-5 w-5 text-sky-600"/><h3 className="mt-3 font-display text-lg font-extrabold">Subscription & payment</h3><p className="mt-1 text-sm text-slate-500">{active ? `${access?.planName} access is active.` : 'Submit payment evidence and track activation.'}</p></button></section>
   </div>;

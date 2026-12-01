@@ -173,23 +173,6 @@ export async function fetchOpportunityBySlug(slug: string): Promise<OpportunityD
   };
 }
 
-// Whether the signed-in user has a Viewer or Publisher tender subscription
-// on any of their orgs — used to gate documents/alerts UI and to decide
-// whether to show a "Subscribe to view" prompt before the buyer-publish form.
-export async function userHasTenderSubscription(): Promise<boolean> {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return false;
-  const [viewer, publisher] = await Promise.all([
-    supabase.rpc('user_has_tender_feature', { p_feature_key: 'tender_alerts_and_details' }),
-    supabase.rpc('user_has_tender_feature', { p_feature_key: 'tender_publishing' }),
-  ]);
-  if (viewer.error) throw viewer.error;
-  if (publisher.error) throw publisher.error;
-  return !!viewer.data || !!publisher.data;
-}
-
 export async function fetchOpportunityDocuments(opportunityId: string): Promise<OpportunityDocument[]> {
   const { data, error } = await supabase
     .from('opportunity_documents')
@@ -482,29 +465,6 @@ export interface AmendOpportunityInput {
   title?: string;
   summary?: string;
   description?: string;
-}
-
-export async function amendOpportunity(id: string, updates: AmendOpportunityInput, summary: string): Promise<void> {
-  const { data: current, error: fetchError } = await supabase
-    .from('opportunities')
-    .select('title, summary, description')
-    .eq('id', id)
-    .single();
-  if (fetchError) throw fetchError;
-
-  const amendedId = await getOpportunityStatusId('amended');
-  const { error } = await supabase
-    .from('opportunities')
-    .update({ ...updates, status_id: amendedId })
-    .eq('id', id);
-  if (error) throw error;
-
-  await supabase.from('opportunity_amendments').insert({
-    opportunity_id: id,
-    amendment_type: 'content_update',
-    summary,
-    previous_values: current,
-  });
 }
 
 export interface OpportunityAmendment {

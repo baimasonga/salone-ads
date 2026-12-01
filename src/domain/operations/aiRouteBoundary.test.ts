@@ -7,14 +7,17 @@ const serverSource = fs.readFileSync(path.join(root, "server.ts"), "utf8");
 const aiRoutesSource = fs.readFileSync(path.join(root, "server/ai/routes.ts"), "utf8");
 
 const aiEndpoints = [
-  "/api/gemini/generate",
   "/api/gemini/procurement-assist",
-  "/api/gemini/lead-followup",
-  "/api/gemini/content-plan",
   "/api/gemini/advert-copy",
 ] as const;
 
 describe("authenticated AI route boundary", () => {
+  it("does not register the retired marketing-suite AI endpoints", () => {
+    for (const endpoint of ["/api/gemini/generate", "/api/gemini/lead-followup", "/api/gemini/content-plan"]) {
+      expect(aiRoutesSource).not.toContain(endpoint);
+    }
+  });
+
   it("keeps the application entry point as a registration-only composition root", () => {
     expect(serverSource).toContain("registerAiRoutes(app, requireUser)");
     for (const endpoint of aiEndpoints) expect(serverSource).not.toContain(endpoint);
@@ -38,9 +41,8 @@ describe("authenticated AI route boundary", () => {
 
   it("centralizes provider configuration without fabricated AI output", () => {
     expect(aiRoutesSource.match(/new GoogleGenAI/g)).toHaveLength(1);
-    expect(aiRoutesSource.match(/hasGeminiProvider\(\)/g)).toHaveLength(6);
+    expect(aiRoutesSource.match(/hasGeminiProvider\(\)/g)).toHaveLength(3);
     expect(aiRoutesSource).toContain("async function createGeminiClient()");
-    expect(aiRoutesSource).toContain("AI_UNAVAILABLE");
     expect(aiRoutesSource).not.toContain("getMock");
   });
 });

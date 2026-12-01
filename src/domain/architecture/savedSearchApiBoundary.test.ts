@@ -10,7 +10,6 @@ const directConsumers = [
   'src/components/TenderDetailPage.tsx',
   'src/components/TenderSearchPage.tsx',
   'src/components/WorkspaceRouteResolver.tsx',
-  'src/components/Workspaces.tsx',
   'src/modules/procurement/ProcurementOverview.tsx',
   'src/modules/procurement/useProcurementOverview.ts',
   'src/modules/procurement/useTenderWorkspace.ts',
