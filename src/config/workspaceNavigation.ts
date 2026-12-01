@@ -58,6 +58,7 @@ export function buildWorkspaceNavigation(context: AccessContext): WorkspaceNavig
         items: [
           { id: 'campaign-builder', label: 'Campaigns', icon: Compass },
           { id: 'admin-advertising', label: 'Advert Requests', icon: Sparkles },
+          { id: 'admin-advert-revenue', label: 'Advert Revenue', icon: CreditCard },
           { id: 'campaign-performance', label: 'Performance & Attribution', icon: BarChart2 },
         ],
       },
@@ -202,5 +203,5 @@ export function buildWorkspaceNavigation(context: AccessContext): WorkspaceNavig
 
 export function isWorkspaceNavigationItemActive(itemId: string, activeTab: string): boolean {
   if (itemId === activeTab) return true;
-  return itemId === 'operations-hub' && ['admin-services', 'admin-verification', 'admin-advert-revenue', 'admin-commands', 'admin-jobs', 'admin-usage', 'admin-authorization'].includes(activeTab);
+  return itemId === 'operations-hub' && ['admin-services', 'admin-verification', 'admin-commands', 'admin-jobs', 'admin-usage', 'admin-authorization'].includes(activeTab);
 }

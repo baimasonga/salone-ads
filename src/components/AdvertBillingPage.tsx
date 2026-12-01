@@ -62,7 +62,7 @@ export function AdvertBillingPage({ activeOrg, isPlatformAdmin }: { activeOrg: O
   return (
     <div className="space-y-6 text-left">
       <section className="border border-slate-200 bg-slate-950 p-6 text-white">
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-300">Enhancement 3</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-300">Advertising</p>
         <h2 className="mt-1 font-display text-2xl font-extrabold">{isPlatformAdmin ? 'Advert Revenue' : 'Packages & Checkout'}</h2>
         <p className="mt-1 text-sm text-slate-300">{isPlatformAdmin ? 'Verify payments, issue receipts and track advertising revenue.' : 'Choose placement, pay locally and connect the order to a campaign.'}</p>
       </section>
@@ -87,7 +87,7 @@ export function AdvertBillingPage({ activeOrg, isPlatformAdmin }: { activeOrg: O
               <div className="mt-4 grid gap-4 md:grid-cols-2">
                 <label className="text-xs font-bold uppercase text-slate-500">Duration<select value={period} onChange={(e)=>setPeriod(e.target.value as typeof period)} className="mt-1 block w-full border p-3 font-normal normal-case text-slate-900"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label>
                 <label className="text-xs font-bold uppercase text-slate-500">Campaign<select value={campaignId} onChange={(e)=>setCampaignId(e.target.value)} className="mt-1 block w-full border p-3 font-normal normal-case text-slate-900"><option value="">Not linked yet</option>{campaigns.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
-                <label className="text-xs font-bold uppercase text-slate-500">Payment method<select value={method} onChange={(e)=>setMethod(e.target.value)} className="mt-1 block w-full border p-3 font-normal normal-case text-slate-900"><option value="orange_money">Orange Money</option><option value="afrimoney">Afrimoney</option><option value="mobile_money">Other Mobile Money</option><option value="card">Card</option><option value="agency_credit">Agency credit</option></select></label>
+                <label className="text-xs font-bold uppercase text-slate-500">Payment method<select value={method} onChange={(e)=>setMethod(e.target.value)} className="mt-1 block w-full border p-3 font-normal normal-case text-slate-900"><option value="orange_money">Orange Money</option><option value="afrimoney">Afrimoney</option><option value="mobile_money">Other Mobile Money</option><option value="agency_credit">Agency credit</option></select></label>
                 <label className="text-xs font-bold uppercase text-slate-500">Transaction reference<input value={reference} onChange={(e)=>setReference(e.target.value)} placeholder="Required for paid packages" className="mt-1 block w-full border p-3 font-normal normal-case text-slate-900" /></label>
               </div>
               <div className="mt-5 flex items-center justify-between border-t pt-4"><strong>{price ? `${price.currencyCode} ${price.amount.toLocaleString()}` : 'Price unavailable'}</strong><button disabled={saving || !price} className="bg-slate-950 px-5 py-2.5 text-sm font-bold text-white disabled:opacity-50">{saving ? 'Submitting…' : 'Place order'}</button></div>
