@@ -325,7 +325,7 @@ export function CampaignBuilderPage({ activeOrg, isPlatformAdmin }: CampaignBuil
       <section className="border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-700">Enhancement 2</p>
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-700">Advertising</p>
             <h2 className="mt-1 font-display text-2xl font-extrabold text-slate-950">Campaign Management</h2>
             <p className="mt-1 max-w-2xl text-sm text-slate-500">
               Create one campaign for Hyderra, social media, or both—without entering the same plan twice.

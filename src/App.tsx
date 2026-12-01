@@ -577,19 +577,8 @@ function DashboardShell({
           </nav>
         </div>
 
-        {/* Sidebar Footer / System Health */}
+        {/* Sidebar Footer */}
         <div className="pt-4 border-t border-[#0F172A] mt-6 space-y-4">
-          <div className="space-y-2 text-left">
-            <div>
-              <div className="flex justify-between text-[9px] uppercase font-mono font-bold text-slate-400 mb-0.5"><span>Bandwidth</span><span>38%</span></div>
-              <div className="h-1 bg-slate-200 w-full"><div className="h-1 bg-[#0F172A] w-[38%]"></div></div>
-            </div>
-            <div>
-              <div className="flex justify-between text-[9px] uppercase font-mono font-bold text-slate-400 mb-0.5"><span>Core API</span><span>Active</span></div>
-              <div className="h-1 bg-[#10B981] w-full"></div>
-            </div>
-          </div>
-
           <button
             onClick={onLogout}
             className="w-full flex items-center justify-center gap-2.5 px-3 py-2 bg-slate-100 hover:bg-[#0F172A] text-[#0F172A] hover:text-white text-xs font-mono font-bold uppercase tracking-wider transition-colors border border-[#0F172A] cursor-pointer"
@@ -618,11 +607,6 @@ function DashboardShell({
           </div>
 
           <div className="flex items-center gap-4 sm:gap-8">
-            <div className="hidden sm:flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></div>
-              <span className="text-[10px] font-mono uppercase tracking-tighter text-[#0F172A]">Status: Operational</span>
-            </div>
-            <div className="hidden sm:block h-4 w-px bg-slate-300"></div>
             <span className="text-xs font-mono text-[#0F172A]">{timeStr || 'Freetown GMT'}</span>
 
             <div className="relative">
@@ -683,25 +667,6 @@ function DashboardShell({
           {children}
         </main>
 
-        {/* Terminal Style Operational Footer */}
-        <footer className="h-12 bg-[#0F172A] text-white flex items-center px-6 md:px-8 gap-8 md:gap-12 shrink-0 text-[10px] font-mono">
-          <div className="flex items-center gap-3">
-            <span className="uppercase tracking-[0.3em] opacity-60 hidden sm:inline">Grid Status</span>
-            <div className="flex gap-1">
-              <div className="w-3 h-1.5 bg-[#10B981]"></div>
-              <div className="w-3 h-1.5 bg-[#10B981]"></div>
-              <div className="w-3 h-1.5 bg-[#10B981]"></div>
-              <div className="w-3 h-1.5 bg-white/20"></div>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="uppercase tracking-[0.3em] opacity-60 hidden sm:inline">Latency</span>
-            <span className="text-[#10B981]">14ms</span>
-          </div>
-          <div className="ml-auto opacity-50 tracking-widest uppercase text-[9px]">
-            Hyderra v2.4 // Build Complete
-          </div>
-        </footer>
       </div>
     </div>
   );
