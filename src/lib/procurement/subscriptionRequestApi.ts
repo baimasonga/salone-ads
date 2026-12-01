@@ -73,11 +73,6 @@ export async function requestSubscription(orgId: string, planId: string, billing
   if (error) throw error;
 }
 
-export async function updateSubscriptionNotes(subscriptionId: string, notes: string): Promise<void> {
-  const { error } = await supabase.from('subscriptions').update({ notes }).eq('id', subscriptionId);
-  if (error) throw error;
-}
-
 export interface PendingSubscription extends OrgSubscription {
   orgId: string;
   orgName: string;

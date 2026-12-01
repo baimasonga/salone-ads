@@ -28,7 +28,7 @@ import App from './App';
 
 function deferred<T>() { let resolve!: (value: T) => void; const promise = new Promise<T>(done => { resolve = done; }); return { promise, resolve }; }
 const org = (name: string) => ({ id: name, name, type: 'Business', status: 'active', subscriberType: 'free' });
-const bundle = (name: string) => ({ organization: org(name), brandKit: { brandName: name }, campaigns: [], contentItems: [], leads: [], socialConnections: [] });
+const bundle = (name: string) => ({ organization: org(name), campaigns: [] });
 const signIn = (id: string) => mocks.authCallback!('SIGNED_IN', { user: { id } });
 beforeEach(() => { vi.clearAllMocks(); mocks.catalog.mockRejectedValue(new Error('Retired catalog is unavailable')); mocks.staff.mockResolvedValue(null); window.history.replaceState({}, '', '/?auth=signin'); });
 describe('workspace hydration races', () => {

@@ -124,6 +124,21 @@ checks verify the campaign-tab alias and support-staff access/ordinary-user
 denial through the full workspace. No additional feature or database data was
 removed in this pass.
 
+## Unreachable marketing-suite cleanup
+
+Removed nine workspace screens that no navigation item, notification target,
+Control Centre tile or in-app button could open: content studio, publishing
+calendar, media library, audience planner, social channels, tracking-link
+analytics, CRM leads, brand kit and the placeholder moderation desk. Their
+state, handlers, `/api/gemini/generate`, `/api/gemini/lead-followup` and the
+uncalled `/api/gemini/content-plan` endpoints (Express and Pages copies), lead
+scoring, QR helpers and the `qrcode`, `motion` and `autoprefixer` packages went
+with them. Login now loads only the organization and its advert campaigns.
+
+The advertiser Overview tiles that counted content, leads and tracked clicks
+now count campaigns by status. The `/r/:code` tracking-link redirect, the
+Business Directory upload path and all database tables and data are unchanged.
+
 ## Remaining recommendation
 
 Use Express/container as the supported full-product deployment. The alternate

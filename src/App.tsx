@@ -22,7 +22,7 @@ import {
 import { fetchMyNotifications, markNotificationRead, type AppNotification } from './lib/procurement/notificationApi';
 import { hasFeature } from './lib/procurement/entitlementAssistApi';
 import { CmsTeamRole, fetchCmsCurrentRole } from './lib/cmsApi';
-import { Campaign, ContentItem, Lead, SocialConnection, BrandKit, Organization } from './types';
+import { Campaign, Organization } from './types';
 import { clearAllResilienceCaches } from './lib/networkResilience';
 import { buildWorkspaceNavigation, isWorkspaceNavigationItemActive } from './config/workspaceNavigation';
 import type { WorkspaceNavigationGroup } from './config/workspaceNavigation';
@@ -45,7 +45,6 @@ const PLATFORM_CONTEXT_ORG: Organization = {
   audienceScope:'Platform',subscriberDetails:{},isBuyer:false,isSupplier:false,buyerVerified:false,supplierVerifiedUntil:null,
   status:'active',statusReason:null,recoverableUntil:null,
 };
-const PLATFORM_BRAND_KIT: BrandKit = {brandName:'Hyderra',legalName:'Quantix Sierra Leone',mission:'Operate Hyderra',tagline:'',primaryColor:'#10B981',secondaryColor:'#0F172A',fonts:'',toneOfVoice:'Professional',prohibitedTerminology:[]};
 
 const Workspaces = lazy(() => import('./components/Workspaces').then((module) => ({ default: module.Workspaces })));
 const TenderSearchPage = lazy(() => import('./components/TenderSearchPage').then((module) => ({ default: module.TenderSearchPage })));
@@ -105,10 +104,6 @@ function MainApp() {
   const [activeOrg, setActiveOrg] = useState<Organization | null>(null);
   const [organizations, setOrganizations] = useState<Organization[]>([]);
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
-  const [contentItems, setContentItems] = useState<ContentItem[]>([]);
-  const [leads, setLeads] = useState<Lead[]>([]);
-  const [brandKit, setBrandKit] = useState<BrandKit | null>(null);
-  const [socialConnections, setSocialConnections] = useState<SocialConnection[]>([]);
   const [isPlatformAdmin, setIsPlatformAdmin] = useState(false);
   const [isPlatformResearcher, setIsPlatformResearcher] = useState(false);
   const [platformStaffRole, setPlatformStaffRole] = useState<PlatformStaffRole | null>(null);
@@ -127,11 +122,7 @@ function MainApp() {
     if (!activeSession) {
       setActiveOrg(null);
       setOrganizations([]);
-      setBrandKit(null);
       setCampaigns([]);
-      setContentItems([]);
-      setLeads([]);
-      setSocialConnections([]);
       setIsPlatformAdmin(false);
       setIsPlatformResearcher(false);
       setPlatformStaffRole(null);
@@ -157,8 +148,8 @@ function MainApp() {
       if (generation !== workspaceGeneration.current) return;
       if (availableOrganizations.length === 0) {
         if (activeStaffRole) {
-          setOrganizations([]); setActiveOrg(PLATFORM_CONTEXT_ORG); setBrandKit(PLATFORM_BRAND_KIT);
-          setCampaigns([]); setContentItems([]); setLeads([]); setSocialConnections([]);
+          setOrganizations([]); setActiveOrg(PLATFORM_CONTEXT_ORG);
+          setCampaigns([]);
           setSubscriberAccess(null); setCanAdvertise(false);
           setIsPlatformAdmin(activeStaffRole === 'owner' || activeStaffRole === 'administrator');
           setIsPlatformResearcher(false);
@@ -183,11 +174,7 @@ function MainApp() {
       ]);
       if (generation !== workspaceGeneration.current) return;
       setActiveOrg(bundle.organization);
-      setBrandKit(bundle.brandKit);
       setCampaigns(bundle.campaigns);
-      setContentItems(bundle.contentItems);
-      setLeads(bundle.leads);
-      setSocialConnections(bundle.socialConnections);
       setIsPlatformAdmin(activeStaffRole === 'owner' || activeStaffRole === 'administrator' || platformRole === 'admin');
       setIsPlatformResearcher(platformRole === 'researcher');
       setCanAdvertise(advertisingEntitled);
@@ -299,7 +286,7 @@ function MainApp() {
 
   // The dashboard view is only ever set from loadWorkspace with a live
   // session, so this also narrows `session` for the workspace props below.
-  if (workspaceLoading || !session || !activeOrg || !brandKit) {
+  if (workspaceLoading || !session || !activeOrg) {
     return (
       <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center gap-4 border-4 md:border-8 border-[#0F172A]">
         {workspaceError ? (
@@ -366,19 +353,6 @@ function MainApp() {
         isPlatformResearcher={isPlatformResearcher}
         platformStaffRole={platformStaffRole}
         campaigns={campaigns}
-        contentItems={contentItems}
-        setContentItems={setContentItems}
-        leads={leads}
-        setLeads={setLeads}
-        socialConnections={socialConnections}
-        setSocialConnections={setSocialConnections}
-        brandKit={brandKit}
-        setBrandKit={(update) =>
-          setBrandKit((prev) => {
-            if (!prev) return prev;
-            return typeof update === 'function' ? (update as (p: BrandKit) => BrandKit)(prev) : update;
-          })
-        }
       />
     </DashboardShell>
   );

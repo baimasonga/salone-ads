@@ -37,18 +37,6 @@ export interface Organization {
   recoverableUntil: string | null;
 }
 
-export interface BrandKit {
-  brandName: string;
-  legalName: string;
-  mission: string;
-  tagline: string;
-  primaryColor: string;
-  secondaryColor: string;
-  fonts: string;
-  toneOfVoice: string;
-  prohibitedTerminology: string[];
-}
-
 export interface Campaign {
   id: string;
   name: string;
@@ -63,42 +51,7 @@ export interface Campaign {
   diasporaMarket?: string;
 }
 
-export interface ContentItem {
-  id: string;
-  title: string;
-  contentType: 'Social Post' | 'WhatsApp Promo' | 'Video Script' | 'Radio Brief' | 'Email News';
-  platform: string;
-  headline: string;
-  bodyText: string;
-  hashtags: string[];
-  scheduledDate: string;
-  status: 'Draft' | 'Awaiting Review' | 'Approved' | 'Scheduled' | 'Published' | 'Failed';
-  version: number;
-  campaignId?: string | null;
-}
 
-export interface Lead {
-  id: string;
-  name: string;
-  email: string;
-  telephone: string;
-  whatsapp: string;
-  district?: string;
-  source: string;
-  status: 'New' | 'Contacted' | 'Qualified' | 'Proposal Sent' | 'Converted' | 'Lost';
-  estimatedValue: number;
-  createdAt: string;
-}
-
-
-
-export interface SocialConnection {
-  id: string;
-  platform: string;
-  accountName: string;
-  status: 'Connected' | 'Sandbox' | 'Expired' | 'Not Configured';
-  connectionHealth: 'Healthy' | 'Warning' | 'Disconnected' | 'None';
-}
 
 export interface MediaAsset {
   id: string;
@@ -110,21 +63,3 @@ export interface MediaAsset {
   createdAt: string;
 }
 
-export interface TrackingLink {
-  id: string;
-  label: string;
-  targetUrl: string;
-  shortCode: string;
-  clickCount: number;
-  createdAt: string;
-  campaignId?: string | null;
-}
-
-export interface AudienceSegment {
-  id: string;
-  name: string;
-  districts: string[];
-  diasporaMarkets: string[];
-  interests: string[];
-  createdAt: string;
-}

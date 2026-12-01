@@ -64,11 +64,6 @@ export async function updateLandingContent(block: LandingContentBlock): Promise<
   }).eq('id',block.id);
   if(error) throw error;
 }
-export async function fetchLandingContentPreview(blockId: string): Promise<LandingContentBlock | null> {
-  const { data, error } = await supabase.from('landing_content_blocks').select('*').eq('id', blockId).is('deleted_at', null).maybeSingle();
-  if (error) throw error;
-  return data ? mapLandingBlock(data) : null;
-}
 export async function fetchLandingContentRevisions(blockId: string): Promise<LandingContentRevision[]> {
   const { data, error } = await supabase.from('landing_content_revisions')
     .select('id, block_id, revision_number, snapshot, changed_by, created_at')

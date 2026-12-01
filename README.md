@@ -109,7 +109,7 @@ npm run start
 ---
 
 ## 🔒 Security & Performance Design
-- **API Protection**: No Gemini keys are ever exposed to client bundle downloads. All prompts are proxied through a secure, authenticated, rate-limited Express gateway (`/api/gemini/generate`) that requires a valid Supabase session.
+- **API Protection**: No Gemini keys are ever exposed to client bundle downloads. All prompts are proxied through a secure, authenticated, rate-limited Express gateway (`/api/gemini/*`) that requires a valid Supabase session.
 - **Multi-Tenant Data Isolation**: All organization data (campaigns, content, leads, brand kit, social connections) lives in Postgres behind Supabase Row Level Security — a user can only read or write rows belonging to organizations they are a member of.
 - **Low-Bandwidth Optimizations**: Toggleable media placeholders and compressed payload pipelines ensure fluid operation over domestic 3G/4G connections.
 - **Strict Accessibility**: Designed with deep charcoal text elements and pure emerald accents to exceed AAA contrast criteria.

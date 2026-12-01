@@ -23,6 +23,7 @@ import { SubscriptionBillingPage } from './SubscriptionBillingPage';
 import { OrganizationProfilePage } from './OrganizationProfilePage';
 import {
   AdvertisingSubscriberOverview,
+  type AdvertiserOverviewMetrics,
   SubscriberAccessBanner,
   type SubscriberAccessSummary,
 } from './SubscriberOverview';
@@ -66,7 +67,7 @@ interface WorkspaceRouteResolverProps {
   onOrganizationUpdated: (organization: Organization) => void;
   subscriberAccess: SubscriberAccessSummary | null;
   overview: OverviewModel;
-  metrics: { activeCampaigns: number; publishedContent: number; activeLeads: number; trackedClicks: number };
+  metrics: AdvertiserOverviewMetrics;
 }
 
 const adminDenied = () => <div className="border-2 border-slate-950 bg-white p-6 text-sm text-slate-600">You do not have platform admin access.</div>;

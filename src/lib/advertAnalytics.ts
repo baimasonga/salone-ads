@@ -224,29 +224,6 @@ export async function fetchAdvertAttribution(advertId: string, periodDays = 30):
   return rows.map(row => ({ campaign: String(row.campaign), medium: String(row.medium), views: Number(row.views), clicks: Number(row.clicks), outcomes: Number(row.outcomes), revenue: Number(row.revenue) }));
 }
 
-export async function fetchAdvertPerformance(
-  advertId: string,
-  periodDays = 30
-): Promise<AdvertPerformance> {
-  const { data, error } = await supabase.rpc('get_advert_performance', {
-    p_advert_id: advertId,
-    p_days: periodDays,
-  });
-  if (error) throw error;
-  const result = (data ?? {}) as Record<string, unknown>;
-  return {
-    advertId: String(result.advert_id ?? advertId),
-    periodDays: Number(result.period_days ?? periodDays),
-    impressions: Number(result.impressions ?? 0),
-    uniqueViewers: Number(result.unique_viewers ?? 0),
-    detailViews: Number(result.detail_views ?? 0),
-    ctaClicks: Number(result.cta_clicks ?? 0),
-    shares: Number(result.shares ?? 0),
-    downloads: Number(result.downloads ?? 0),
-    actions: (result.actions ?? {}) as Record<string, number>,
-  };
-}
-
 function breakdown(value: unknown): AdvertBreakdownItem[] {
   if (!Array.isArray(value)) return [];
   return value.map((item) => {

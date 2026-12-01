@@ -49,7 +49,7 @@ Multi-tenant state and organization scoping are backed by Supabase Postgres, wit
 *   `directory_profiles`, `influencer_profiles`: Shared, platform-wide marketplace tables readable by any authenticated user; directory listings can be "claimed" by an organization.
 
 ## 5. Security Principles
-*   **Server-Side AI Proxies:** The client never imports or communicates directly with `@google/genai`. All AI prompts pass through a custom `/api/gemini/generate` endpoint that requires a valid Supabase session (Bearer token, verified server-side), rate-limits requests per user, and validates payload size before calling the model.
+*   **Server-Side AI Proxies:** The client never imports or communicates directly with `@google/genai`. All AI prompts pass through a custom `/api/gemini/*` endpoints that requires a valid Supabase session (Bearer token, verified server-side), rate-limits requests per user, and validates payload size before calling the model.
 *   **Row Level Security:** All tenant data is isolated at the database layer via Postgres RLS policies, not just client-side checks — a stolen client token can never read another organization's data.
 *   **Sensitive Environment Variables:** Sensitive API keys such as `GEMINI_API_KEY` are read exclusively in Node.js runtime and are never compiled into browser asset bundles. The Supabase URL and anon/publishable key are safe to expose to the browser by design — RLS is the actual access-control boundary.
 *   **Frame Safety:** No browser popups or unsafe window bindings; the app communicates and adapts entirely within standard iFrame parent containers.
