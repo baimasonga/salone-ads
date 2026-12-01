@@ -3,12 +3,14 @@ import { readFileSync } from 'node:fs';
 
 const server = readFileSync('server.ts', 'utf8');
 const docker = readFileSync('Dockerfile', 'utf8');
+const scanner = readFileSync('server/security/malwareScanner.ts', 'utf8');
 const migration = readFileSync('supabase/migrations/20260811235500_upload_endpoint_protection.sql', 'utf8');
 
 describe('upload and endpoint protection', () => {
   it('requires authenticated rate-limited ClamAV scanning before upload', () => {
-    expect(server).toContain("app.post('/api/security/scan', scanRateLimiter, requireUser");
-    expect(server).toContain("spawn('clamscan'");
+    expect(server).toContain("app.post('/api/security/scan', requireUser, scanRateLimiter");
+    expect(scanner).toContain("socket.write('zINSTREAM\\0')");
+    expect(scanner).toContain("spawn('clamscan'");
     expect(docker).toContain('clamav');
   });
 

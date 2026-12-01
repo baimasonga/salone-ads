@@ -18,11 +18,17 @@ RUN npm run build
 FROM node:22-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
+# clamd keeps the signature database loaded between scans; freshclam runs as
+# a daemon so signatures stay current between releases. The build-time
+# freshclam seeds the image so a cold start can scan without network access.
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends ca-certificates clamav clamav-freshclam \
+  && apt-get install -y --no-install-recommends ca-certificates clamav clamav-daemon clamav-freshclam tini \
   && update-ca-certificates \
   && freshclam \
   && rm -rf /var/lib/apt/lists/*
+COPY docker/clamav/clamd.conf docker/clamav/freshclam.conf /etc/clamav/
+COPY docker/start.sh /usr/local/bin/start-manohub
+ENV CLAMD_SOCKET=/run/clamav/clamd.sock
 COPY package.json package-lock.json ./
 # --ignore-scripts: none of the actual runtime deps (express, supabase-js,
 # dotenv, etc.) need install scripts — only esbuild's does, and esbuild
@@ -35,4 +41,6 @@ RUN npm ci --omit=dev --ignore-scripts
 COPY --from=build /app/dist ./dist
 
 EXPOSE 3000
-CMD ["node", "dist/server.cjs"]
+# tini reaps the scanner daemons' processes, since Node does not as PID 1.
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["/usr/local/bin/start-manohub"]
