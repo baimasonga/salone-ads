@@ -2,12 +2,12 @@ import { registerProtectedUploads } from "./server/security/uploads.js";
 import { serveFrontend } from "./server/frontend.js";
 import { createAudienceEmailModule } from "./server/email/audienceEmail.js";
 import { registerAiRoutes } from "./server/ai/routes.js";
+import { clientAddress, clientRateLimitKey, userRateLimitKey } from "./server/security/clientKeys.js";
+import { createMalwareScanner } from "./server/security/malwareScanner.js";
 import express from "express";
 import path from "path";
 import fs from "fs";
 import { createHash, randomUUID } from "node:crypto";
-import { isIP } from "node:net";
-import { spawn } from "node:child_process";
 import dotenv from "dotenv";
 import rateLimit from "express-rate-limit";
 import { createClient } from "@supabase/supabase-js";
@@ -166,32 +166,17 @@ const redirectRateLimiter = rateLimit({
   limit: 60,
   standardHeaders: true,
   legacyHeaders: false,
-  keyGenerator: (req) => {
-    const address = req.get("cf-connecting-ip") || req.ip || "anonymous";
-    if (isIP(address) !== 6) return address;
-    return address.split(":").slice(0, 4).join(":");
-  },
+  keyGenerator: (req) => clientAddress(req),
   message: "Too many redirect requests. Please wait a moment and try again.",
 });
 
-const apiRateLimiter = rateLimit({ windowMs: 60_000, limit: 180, standardHeaders: true, legacyHeaders: false });
-const scanRateLimiter = rateLimit({ windowMs: 60_000, limit: 12, standardHeaders: true, legacyHeaders: false });
+// Per visitor, not per proxy address (see server/security/clientKeys.ts).
+const apiRateLimiter = rateLimit({ windowMs: 60_000, limit: 180, standardHeaders: true, legacyHeaders: false, keyGenerator: clientRateLimitKey });
+// Mounted after requireUser: one scan budget per account, so anonymous
+// requests cannot use up anyone else's uploads.
+const scanRateLimiter = rateLimit({ windowMs: 60_000, limit: 12, standardHeaders: true, legacyHeaders: false, keyGenerator: userRateLimitKey });
 
-function clamAvScan(buffer: Buffer): Promise<{ clean: boolean; detail: string }> {
-  return new Promise((resolve, reject) => {
-    const scanner = spawn('clamscan', ['--no-summary', '--stdout', '-'], { stdio: ['pipe', 'pipe', 'pipe'] });
-    let output = '';
-    scanner.stdout.on('data', chunk => { output += chunk.toString(); });
-    scanner.stderr.on('data', chunk => { output += chunk.toString(); });
-    scanner.on('error', () => reject(Object.assign(new Error('Malware scanner is unavailable.'), { status: 503, expose: true, code: 'SCANNER_UNAVAILABLE' })));
-    scanner.on('close', code => {
-      if (code === 0) resolve({ clean: true, detail: 'clean' });
-      else if (code === 1) resolve({ clean: false, detail: output.trim().slice(0, 240) || 'malware detected' });
-      else reject(Object.assign(new Error('Malware scanner could not complete.'), { status: 503, expose: true, code: 'SCAN_FAILED' }));
-    });
-    scanner.stdin.end(buffer);
-  });
-}
+const clamAvScan = createMalwareScanner();
 
 function safeUploadedFileName(value: string | undefined): string {
   if (!value) return 'upload.bin';
@@ -468,7 +453,7 @@ async function startServer() {
   audienceEmail.registerWebhook(app);
 
   app.use('/api', apiRateLimiter);
-  app.post('/api/security/scan', scanRateLimiter, requireUser, express.raw({ type: () => true, limit: '10mb' }), async (req, res, next) => {
+  app.post('/api/security/scan', requireUser, scanRateLimiter, express.raw({ type: () => true, limit: '10mb' }), async (req, res, next) => {
     try {
       if (!Buffer.isBuffer(req.body) || req.body.length === 0) throw Object.assign(new Error('A non-empty file is required.'), { status: 400, expose: true });
       const result = await clamAvScan(req.body);

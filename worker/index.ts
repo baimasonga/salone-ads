@@ -45,6 +45,10 @@ export class ManohubContainer extends Container<Env> {
     // secrets, never hardcoded.
     this.envVars = {
       NODE_ENV: 'production',
+      // Cloudflare is the only route into the container and overwrites this
+      // header, so it identifies the real visitor for rate limiting.
+      TRUST_CLOUDFLARE_CLIENT_IP: 'true',
+      CLAMD_SOCKET: '/run/clamav/clamd.sock',
       MANOHUB_ENVIRONMENT: env.MANOHUB_ENVIRONMENT ?? 'production',
       RELEASE_VERSION: env.RELEASE_VERSION ?? 'development',
       GEMINI_API_KEY: env.GEMINI_API_KEY ?? '',

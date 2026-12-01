@@ -13,7 +13,7 @@ export function registerProtectedUploads(app: express.Express, dependencies: {
   serviceClient: SupabaseClient | null;
   userClient: (req: express.Request) => SupabaseClient;
 }): void {
-  app.post('/api/security/upload', dependencies.scanRateLimiter, dependencies.requireUser,
+  app.post('/api/security/upload', dependencies.requireUser, dependencies.scanRateLimiter,
     express.raw({ type: () => true, limit: '10mb' }), async (req, res, next) => {
       let authorizationId: string | undefined;
       try {

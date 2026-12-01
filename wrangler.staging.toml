@@ -9,7 +9,10 @@ crons = ["*/5 * * * *"]
 class_name = "ManohubContainer"
 image = "./Dockerfile"
 max_instances = 2
-instance_type = "basic"
+# clamd holds the full ClamAV signature database in memory (roughly 1-1.5 GiB)
+# alongside Node, which does not fit the 1 GiB "basic" type. standard-1 is
+# 1/2 vCPU, 4 GiB memory, 8 GB disk.
+instance_type = "standard-1"
 
 [[durable_objects.bindings]]
 class_name = "ManohubContainer"
