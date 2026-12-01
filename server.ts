@@ -531,11 +531,12 @@ async function startServer() {
     });
   });
 
+  // Staff records are written only by admin_grant_platform_staff(), running
+  // as the caller. It enforces aal2, never overwrites an existing record
+  // (owner, revoked or suspended staff) and writes the audit entry. The
+  // service-role key is used solely to send the Supabase invitation email.
   app.post('/api/platform-staff/invitations', requireUser, requirePlatformAdmin, async (req, res, next) => {
     try {
-      if (!supabaseServiceClient) {
-        throw Object.assign(new Error('Staff invitations are not configured on this deployment.'), { status: 503, expose: true, code: 'STAFF_INVITES_NOT_CONFIGURED' });
-      }
       const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
       const role = typeof req.body?.role === 'string' ? req.body.role : '';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) {
@@ -544,47 +545,38 @@ async function startServer() {
       if (!['administrator','finance','editorial','support','auditor'].includes(role)) {
         throw Object.assign(new Error('A valid staff role is required.'), { status: 400, expose: true });
       }
-
-      let staffUser: { id: string; email?: string } | undefined;
-      for (let page = 1; page <= 10 && !staffUser; page += 1) {
-        const { data, error } = await supabaseServiceClient.auth.admin.listUsers({ page, perPage: 1000 });
-        if (error) throw error;
-        staffUser = data.users.find((user) => user.email?.toLowerCase() === email);
-        if (data.users.length < 1000) break;
+      if (tokenAssuranceLevel(req) !== 'aal2') {
+        throw Object.assign(new Error('Additional verification is required before this sensitive action.'), { status: 403, expose: true, code: 'MFA_STEP_UP_REQUIRED' });
       }
+
+      const client = userScopedSupabase(req);
+      const grant = async (invitedUserId: string | null) => {
+        const { data, error } = await client.rpc('admin_grant_platform_staff', {
+          p_email: email, p_role: role, p_invited_user_id: invitedUserId,
+        });
+        if (error) {
+          const status = error.code === '42501' ? 403 : error.code === '23505' ? 409 : 400;
+          throw Object.assign(new Error(error.message), { status, expose: true, code: status === 409 ? 'STAFF_RECORD_EXISTS' : 'STAFF_GRANT_REJECTED' });
+        }
+        return data as { needsInvitation: boolean; userId?: string; status?: string };
+      };
+
+      let result = await grant(null);
       let invitationSent = false;
-      if (!staffUser) {
+      if (result.needsInvitation) {
+        if (!supabaseServiceClient) {
+          throw Object.assign(new Error('Staff invitations are not configured on this deployment.'), { status: 503, expose: true, code: 'STAFF_INVITES_NOT_CONFIGURED' });
+        }
         const origin = requestOrigin(req);
         const { data, error } = await supabaseServiceClient.auth.admin.inviteUserByEmail(email, {
           redirectTo: origin ? `${origin}/?auth=signin` : undefined,
           data: { invited_for: 'platform_staff' },
         });
         if (error || !data.user) throw error || new Error('Supabase did not create the invited user.');
-        staffUser = data.user;
         invitationSent = true;
+        result = await grant(data.user.id);
       }
-
-      const { error: upsertError } = await supabaseServiceClient.from('platform_staff_members').upsert({
-        user_id: staffUser.id,
-        email,
-        role,
-        status: invitationSent ? 'invited' : 'active',
-        invited_by: (req as RequestWithContext).userId,
-        invited_at: new Date().toISOString(),
-        accepted_at: invitationSent ? null : new Date().toISOString(),
-        suspended_at: null,
-        suspension_reason: null,
-        updated_at: new Date().toISOString(),
-      }, { onConflict: 'user_id' });
-      if (upsertError) throw upsertError;
-      await supabaseServiceClient.from('audit_logs').insert({
-        actor_id: (req as RequestWithContext).userId,
-        action: invitationSent ? 'platform_staff.invited' : 'platform_staff.access_granted',
-        entity_type: 'platform_staff',
-        entity_id: staffUser.id,
-        metadata: { email, role },
-      });
-      res.status(invitationSent ? 201 : 200).json({ result: { userId: staffUser.id, invitationSent } });
+      res.status(invitationSent ? 201 : 200).json({ result: { userId: result.userId, invitationSent } });
     } catch (error) {
       next(error);
     }
