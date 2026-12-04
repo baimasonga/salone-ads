@@ -38,7 +38,7 @@ app server.
 1. Cloudflare dashboard → **My Profile → API Tokens → Create Token →
    Create Custom Token**.
 2. Name: `Supabase Auth SMTP`. Permissions: **Account → Email Sending → Edit**,
-   limited to the Iderra account. Create it and copy the token once.
+   limited to the iDerra account. Create it and copy the token once.
    (Use a separate token from the app's `CLOUDFLARE_EMAIL_API_TOKEN` so either
    can be rotated alone.)
 
@@ -50,7 +50,7 @@ Supabase dashboard → project `rffjehmbrycztiekcyho` →
 | Field | Value |
 | --- | --- |
 | Sender email | `no-reply@iderra.com` |
-| Sender name | `Hyderra` (or `Iderra`, whichever name customers know) |
+| Sender name | `iDerra` |
 | Host | `smtp.mx.cloudflare.net` |
 | Port | `465` |
 | Username | `api_token` (literally this text) |
@@ -68,12 +68,12 @@ set the subject and replace the body with the file's full contents:
 
 | Tab | Subject | File |
 | --- | --- | --- |
-| Confirm signup | `Confirm your Hyderra email` | `supabase/templates/confirm-signup.html` |
-| Invite user | `You have been invited to Hyderra` | `supabase/templates/invite-user.html` |
-| Magic link | `Your Hyderra sign-in link` | `supabase/templates/magic-link.html` |
-| Change email address | `Confirm your new Hyderra email` | `supabase/templates/change-email.html` |
-| Reset password | `Reset your Hyderra password` | `supabase/templates/reset-password.html` |
-| Reauthentication | `Your Hyderra verification code` | `supabase/templates/reauthentication.html` |
+| Confirm signup | `Confirm your iDerra email` | `supabase/templates/confirm-signup.html` |
+| Invite user | `You have been invited to iDerra` | `supabase/templates/invite-user.html` |
+| Magic link | `Your iDerra sign-in link` | `supabase/templates/magic-link.html` |
+| Change email address | `Confirm your new iDerra email` | `supabase/templates/change-email.html` |
+| Reset password | `Reset your iDerra password` | `supabase/templates/reset-password.html` |
+| Reauthentication | `Your iDerra verification code` | `supabase/templates/reauthentication.html` |
 
 Save each tab. The `{{ .ConfirmationURL }}`, `{{ .Email }}`, `{{ .NewEmail }}`
 and `{{ .Token }}` placeholders are filled in by Supabase.
@@ -89,7 +89,7 @@ redirect, so any origin users sign up from must be listed.
 
 1. Sign up on the live site with a fresh address (Gmail plus-addressing works:
    `you+test1@gmail.com`).
-2. The email should come from **Hyderra &lt;no-reply@iderra.com&gt;** with the
+2. The email should come from **iDerra &lt;no-reply@iderra.com&gt;** with the
    branded layout and no Supabase footer.
 3. In Gmail, open **⋮ → Show original**: SPF, DKIM and DMARC should all say
    `PASS`.
