@@ -169,7 +169,7 @@ async function dispatchTenderAlertDelivery(deliveryId: string): Promise<void> {
   if (sendingError) throw sendingError;
   const subject = delivery.frequency === 'immediate'
     ? `New tender match: ${opportunities[0].title}`
-    : `${delivery.frequency === 'daily' ? 'Daily' : 'Weekly'} Hyderra tender digest · ${opportunities.length} match${opportunities.length === 1 ? '' : 'es'}`;
+    : `${delivery.frequency === 'daily' ? 'Daily' : 'Weekly'} iDerra tender digest · ${opportunities.length} match${opportunities.length === 1 ? '' : 'es'}`;
   const providerId = await sendEmail({
     to: delivery.recipient_email,
     subject,
