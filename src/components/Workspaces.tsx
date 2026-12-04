@@ -339,7 +339,7 @@ export function Workspaces({
   };
   const [adSubmitting, setAdSubmitting] = useState(false);
 
-  // Admin: published adverts shown on the public site (Hyderra is the source
+  // Admin: published adverts shown on the public site (iDerra is the source
   // of truth; the social post links back).
   const [publishedAdverts, setPublishedAdverts] = useState<Advert[]>([]);
   const [advAnalytics, setAdvAnalytics] = useState<AdvertAnalyticsSummary | null>(null);
@@ -455,13 +455,13 @@ export function Workspaces({
           const node = kitRefs.current[f];
           if (!node) continue;
           const dataUrl = await exportCreativePng(node);
-          zip.file(`hyderra-${slug}-${f}.png`, dataUrl.split(',')[1], { base64: true });
+          zip.file(`iderra-${slug}-${f}.png`, dataUrl.split(',')[1], { base64: true });
         }
         const blob = await zip.generateAsync({ type: 'blob' });
         if (cancelled) return;
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `hyderra-${slug}-kit.zip`;
+        a.download = `iderra-${slug}-kit.zip`;
         a.click();
         URL.revokeObjectURL(a.href);
       } catch (err: any) {
@@ -1415,7 +1415,7 @@ export function Workspaces({
     return (
       <div className="space-y-5 text-left">
         <div className="border-b-2 border-[#0F172A] pb-5">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-emerald-700">Hyderra intelligence</span>
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-emerald-700">iDerra intelligence</span>
           <h3 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-slate-950 flex items-center gap-3">
             <Landmark className="h-6 w-6 text-emerald-600" /> Platform Analytics
           </h3>
@@ -1561,7 +1561,7 @@ export function Workspaces({
         <div className="bg-white border border-slate-100 rounded-2xl p-6 shadow-xs space-y-6">
           <h3 className="font-display font-bold text-slate-900 text-lg">Team Roles & Secure Invites</h3>
           <p className="text-xs text-slate-500">
-            Add existing Hyderra users to {activeOrg.name}.
+            Add existing iDerra users to {activeOrg.name}.
             {teamLimit !== null && ` Your plan allows up to ${teamLimit} team member${teamLimit === 1 ? '' : 's'}.`}
           </p>
 
@@ -1575,7 +1575,7 @@ export function Workspaces({
             <input
               type="email"
               required
-              placeholder="colleague@example.com (must already have a Hyderra account)"
+              placeholder="colleague@example.com (must already have a iDerra account)"
               value={teamEmail}
               onChange={(e) => setTeamEmail(e.target.value)}
               className="flex-1 border border-slate-200 rounded-xl p-2.5 bg-slate-50 text-sm focus:bg-white focus:outline-emerald-500"

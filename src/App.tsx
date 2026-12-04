@@ -40,8 +40,8 @@ const NO_FEATURES = new Set<string>();
 const ADVERTISING_FEATURES = new Set(['business_advertising']);
 const PLATFORM_CONTEXT_ORG: Organization = {
   id:'00000000-0000-0000-0000-000000000000',name:'Quantix Sierra Leone',type:'Platform Staff',country:'Sierra Leone',
-  district:'Western Area Urban',primaryObjective:'Hyderra platform operations',monthlyBudget:'',monthlyBudgetSle:null,
-  subscriberType:'free',city:'Freetown',website:'',phone:'',whatsapp:'',description:'Hyderra internal platform context',
+  district:'Western Area Urban',primaryObjective:'iDerra platform operations',monthlyBudget:'',monthlyBudgetSle:null,
+  subscriberType:'free',city:'Freetown',website:'',phone:'',whatsapp:'',description:'iDerra internal platform context',
   audienceScope:'Platform',subscriberDetails:{},isBuyer:false,isSupplier:false,buyerVerified:false,supplierVerifiedUntil:null,
   status:'active',statusReason:null,recoverableUntil:null,
 };
@@ -140,7 +140,7 @@ function MainApp() {
       const staffAccess = await fetchMyPlatformStaffAccess().catch(() => null);
       if (generation !== workspaceGeneration.current) return;
       if (staffAccess && !['active','invited'].includes(staffAccess.status)) {
-        throw new Error(`Your platform staff access is ${staffAccess.status}. Contact the Hyderra owner.`);
+        throw new Error(`Your platform staff access is ${staffAccess.status}. Contact the iDerra owner.`);
       }
       const activeStaffRole = staffAccess?.role ?? null;
       setPlatformStaffRole(activeStaffRole);
@@ -520,7 +520,7 @@ function DashboardShell({
           {/* Logo Brand Header */}
           <div className="flex items-center justify-between pb-4 border-b border-[#0F172A]">
             <div className="flex items-center gap-3">
-              <img src="/hyderra-horizontal.svg?v=2" alt="Hyderra" className="h-9 w-auto max-w-[142px] shrink-0" />
+              <img src="/iderra-horizontal.svg?v=3" alt="iDerra" className="h-9 w-auto max-w-[142px] shrink-0" />
             </div>
             <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-[#0F172A] hover:bg-slate-100 p-1 cursor-pointer">
               <X className="h-5 w-5" />
@@ -535,7 +535,7 @@ function DashboardShell({
             {platformStaffRole ? (
               <>
                 <span className="font-extrabold text-sm block mt-0.5 text-[#0F172A]">Quantix Sierra Leone</span>
-                <span className="text-[10px] text-emerald-700 font-mono mt-1 block">HYDERRA {platformStaffRole.toUpperCase()}</span>
+                <span className="text-[10px] text-emerald-700 font-mono mt-1 block">iDerra {platformStaffRole.toUpperCase()}</span>
               </>
             ) : organizations.length > 1 ? (
               <select

@@ -86,7 +86,7 @@ export function TenderDocumentIntelligencePanel({ opportunityId, documents }: Pr
 
       {!analysis && !busyDocumentId && (
         <div className="p-6 text-sm text-slate-600">
-          Choose a readable PDF, DOCX or text document. Hyderra will identify deadlines, eligibility, submission items, financial requirements and possible bid risks.
+          Choose a readable PDF, DOCX or text document. iDerra will identify deadlines, eligibility, submission items, financial requirements and possible bid risks.
         </div>
       )}
 
@@ -147,7 +147,7 @@ export function TenderDocumentIntelligencePanel({ opportunityId, documents }: Pr
               </ul>
             </div>
           )}
-          <p className="text-[10px] leading-relaxed text-slate-500">Advisory analysis only. Verify every deadline, requirement and amount against the original tender document. Hyderra does not guarantee eligibility or award success.</p>
+          <p className="text-[10px] leading-relaxed text-slate-500">Advisory analysis only. Verify every deadline, requirement and amount against the original tender document. iDerra does not guarantee eligibility or award success.</p>
         </div>
       )}
     </section>

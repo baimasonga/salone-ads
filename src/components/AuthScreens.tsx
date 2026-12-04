@@ -43,7 +43,7 @@ export function AuthScreens({ mode, onSwitchMode, onSuccess }: AuthScreensProps)
   const [tenderInterests, setTenderInterests] = useState('');
   const [tenderFrequency, setTenderFrequency] = useState('Occasional');
   const [contactPerson, setContactPerson] = useState('');
-  const [preferredChannels, setPreferredChannels] = useState('Hyderra, WhatsApp');
+  const [preferredChannels, setPreferredChannels] = useState('iDerra, WhatsApp');
   const [freeInterests, setFreeInterests] = useState('Tenders and business opportunities');
   const [subscriberType, setSubscriberType] = useState<SubscriberType>('free');
 
@@ -174,7 +174,7 @@ export function AuthScreens({ mode, onSwitchMode, onSuccess }: AuthScreensProps)
       <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-center py-12 px-6 lg:px-8 border-4 md:border-8 border-[#0F172A]">
         <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
           <div className="flex justify-center items-center gap-3 mb-4">
-            <img src="/hyderra-horizontal.svg?v=2" alt="Hyderra" className="h-12 w-auto" />
+            <img src="/iderra-horizontal.svg?v=3" alt="iDerra" className="h-12 w-auto" />
           </div>
           <h2 className="font-display font-black text-2xl text-[#0F172A] uppercase tracking-tight">Configure active organization</h2>
           <p className="mt-2 text-sm text-slate-500">
@@ -356,7 +356,7 @@ export function AuthScreens({ mode, onSwitchMode, onSuccess }: AuthScreensProps)
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-center py-12 px-6 lg:px-8 border-4 md:border-8 border-[#0F172A]">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <div className="flex justify-center items-center gap-3 mb-4">
-          <img src="/hyderra-horizontal.svg?v=2" alt="Hyderra" className="h-12 w-auto" />
+          <img src="/iderra-horizontal.svg?v=3" alt="iDerra" className="h-12 w-auto" />
         </div>
         <h2 className="font-display font-black text-2xl text-[#0F172A] uppercase tracking-tight">
           {mode === 'signin'
@@ -425,7 +425,7 @@ export function AuthScreens({ mode, onSwitchMode, onSuccess }: AuthScreensProps)
               <>
                 {authError && <div className="mb-6 bg-red-50 border border-red-200 text-red-700 text-sm p-3">{authError}</div>}
                 <form className="space-y-6 text-left" onSubmit={handlePasswordRecovery}>
-                  <p className="text-sm leading-relaxed text-slate-600">Enter the email used for your Hyderra account. We will send a secure password-reset link.</p>
+                  <p className="text-sm leading-relaxed text-slate-600">Enter the email used for your iDerra account. We will send a secure password-reset link.</p>
                   <div>
                     <label className="block text-sm font-semibold text-slate-700">Email Address</label>
                     <div className="mt-1 relative">
@@ -444,7 +444,7 @@ export function AuthScreens({ mode, onSwitchMode, onSuccess }: AuthScreensProps)
             <>
               {authError && <div className="mb-6 bg-red-50 border border-red-200 text-red-700 text-sm p-3">{authError}</div>}
               <form className="space-y-6 text-left" onSubmit={handlePasswordUpdate}>
-                <p className="text-sm leading-relaxed text-slate-600">Choose a new password for your Hyderra account.</p>
+                <p className="text-sm leading-relaxed text-slate-600">Choose a new password for your iDerra account.</p>
                 <div>
                   <label className="block text-sm font-semibold text-slate-700">New Password</label>
                   <input type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 block w-full px-3 py-2 border border-slate-200 bg-slate-50 focus:bg-white focus:outline-emerald-500 text-sm" />
@@ -531,7 +531,7 @@ export function AuthScreens({ mode, onSwitchMode, onSuccess }: AuthScreensProps)
 
                 {mode === 'signup' && <label className="flex items-start gap-3 text-xs leading-relaxed text-slate-600">
                   <input type="checkbox" required checked={acceptedTerms} onChange={(event) => setAcceptedTerms(event.target.checked)} className="mt-0.5 h-4 w-4 accent-emerald-600" />
-                  <span>I agree to Hyderra's Terms of Service and Privacy Policy and understand that paid access begins after payment verification.</span>
+                  <span>I agree to iDerra's Terms of Service and Privacy Policy and understand that paid access begins after payment verification.</span>
                 </label>}
 
                 <button

@@ -307,7 +307,7 @@ export function LandingPage({ onGetStarted, onSignIn }: LandingPageProps) {
 
       <header className="mh-shell mh-topbar">
         <div className="mh-brand">
-          <img className="mh-brand-logo" src="/hyderra-horizontal.svg?v=2" alt="Hyderra" />
+          <img className="mh-brand-logo" src="/iderra-horizontal.svg?v=3" alt="iDerra" />
         </div>
         <nav className="mh-nav" aria-label="Main navigation">
           <a href="#mh-opportunities">Find Opportunities</a>
@@ -569,7 +569,7 @@ export function LandingPage({ onGetStarted, onSignIn }: LandingPageProps) {
       </main>
 
       <footer className="mh-shell mh-footer mh-small">
-        <span>HYDERRA · Regional procurement and business discovery</span>
+        <span>iDerra · Regional procurement and business discovery</span>
         <span>Trusted notices · Relevant adverts · Market intelligence</span>
       </footer>
     </div>

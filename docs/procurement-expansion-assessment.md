@@ -1868,7 +1868,7 @@ an administrator confirms payment. Free Access creates no paid subscription requ
 
 The remaining Tracking & CRM foundation gap is closed. Every real `/r/:code` tracking link in the Analytics
 workspace now has a **QR code** action that generates and downloads a 1024px PNG with high error correction.
-The QR encodes the same first-party Hyderra short URL, so scans pass through the existing server redirect and
+The QR encodes the same first-party iDerra short URL, so scans pass through the existing server redirect and
 retain the link's campaign attribution and click measurement instead of bypassing analytics.
 
 QR generation is loaded only when requested, keeping the encoder out of the main workspace bundle for users on
@@ -1880,7 +1880,7 @@ and oversized labels.
 ## 59. Subscriber Tender Document Intelligence (2026-08-16)
 
 Tender Viewer and Publisher subscribers can now analyse the actual tender files attached to an opportunity.
-Hyderra extracts readable text locally from PDF, DOCX and text-based formats, fingerprints the source with
+iDerra extracts readable text locally from PDF, DOCX and text-based formats, fingerprints the source with
 SHA-256, and sends only bounded extracted text through the existing authenticated, rate-limited procurement
 AI route. The structured result includes an executive summary, key deadlines, eligibility criteria, a bid
 submission checklist, financial requirements, contacts, evidence excerpts, risks, recommended actions,
@@ -1922,7 +1922,7 @@ type, schedule, venue, city, capacity, ticket URL and draft/published/cancelled/
 Tourism experiences support destination, district, category, duration, starting price, currency, booking URL and
 draft/published/paused/archive lifecycle. Both workspaces provide create, edit and delete operations.
 
-This module remains aligned with the product pivot: it is internal Hyderra advertising inventory, not a new
+This module remains aligned with the product pivot: it is internal iDerra advertising inventory, not a new
 subscriber entitlement. Database policies require both platform-admin status and membership in the record's
 organisation; anonymous access is revoked and ownership fields are immutable. Event records can generate real
 Content Studio promotion drafts, while tourism records can generate first-party tracking links to their real
