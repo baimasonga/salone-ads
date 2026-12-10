@@ -42,7 +42,7 @@ export async function sendEmail(input: { to: string; subject: string; html: stri
   const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_EMAIL_ACCOUNT_ID!.trim()}/email/sending/send`, {
     method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30000),
     headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_EMAIL_API_TOKEN!.trim()}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: process.env.EMAIL_FROM!.trim(), to: input.to, subject: input.subject, html: input.html, headers: { 'X-Hyderra-Reference': reference } }),
+    body: JSON.stringify({ from: process.env.EMAIL_FROM!.trim(), to: input.to, subject: input.subject, html: input.html, headers: { 'X-iDerra-Reference': reference } }),
   });
   const body = await response.json() as { success?: boolean; result?: { message_id?: string; delivered?: string[]; queued?: string[]; permanent_bounces?: string[] } };
   if (!response.ok || body.success !== true) throw new Error(`Cloudflare Email Sending rejected the request (HTTP ${response.status}).`);

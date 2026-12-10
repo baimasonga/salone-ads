@@ -3,7 +3,7 @@
 ## Targets and current limits
 
 Use the existing `manohub-staging-container` Cloudflare Worker configuration and
-provision a separate Supabase project named `hyderra-staging`. These are the
+provision a separate Supabase project named `iderra-staging`. These are the
 recommended targets, not a claim that either has been provisioned. The current
 production Supabase project is `rffjehmbrycztiekcyho`; never substitute it for the
 staging project.

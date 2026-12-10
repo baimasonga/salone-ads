@@ -57,8 +57,8 @@ they do not establish live Supabase Storage or ClamAV readiness.
 Database behavior can be tested without touching a remote project:
 
 ```sh
-npm install --prefix /tmp/hyderra-db-tests --cache /tmp/hyderra-npm @electric-sql/pglite
-PGLITE_MODULE_PATH=/tmp/hyderra-db-tests/node_modules/@electric-sql/pglite/dist/index.js \
+npm install --prefix /tmp/iderra-db-tests --cache /tmp/iderra-npm @electric-sql/pglite
+PGLITE_MODULE_PATH=/tmp/iderra-db-tests/node_modules/@electric-sql/pglite/dist/index.js \
   node scripts/verify-review-migrations.mjs
 ```
 

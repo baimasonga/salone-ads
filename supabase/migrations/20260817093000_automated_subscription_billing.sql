@@ -135,8 +135,8 @@ grant execute on function public.complete_subscription_charge(uuid,boolean,text,
 
 do $$ begin
  if exists(select 1 from pg_extension where extname='pg_cron') then
-  perform cron.unschedule(jobid) from cron.job where jobname='hyderra-subscription-billing';
-  perform cron.schedule('hyderra-subscription-billing','15 1 * * *','select private.process_subscription_billing(current_date);');
+  perform cron.unschedule(jobid) from cron.job where jobname='iderra-subscription-billing';
+  perform cron.schedule('iderra-subscription-billing','15 1 * * *','select private.process_subscription_billing(current_date);');
  end if;
 end $$;
 commit;

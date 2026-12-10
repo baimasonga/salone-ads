@@ -16,7 +16,7 @@ describe('Cloudflare Email Sending adapter',()=>{
   const [url,init]=fetch.mock.calls[0] as unknown as [string,RequestInit];
   expect(url).toBe('https://api.cloudflare.com/client/v4/accounts/'+ 'a'.repeat(32)+'/email/sending/send');
   expect(init.redirect).toBe('error');expect(init.headers).toMatchObject({Authorization:'Bearer test-token'});
-  expect(JSON.parse(init.body as string)).toMatchObject({from:'notifications@example.com',to:input.to,html:input.html,headers:{'X-Hyderra-Reference':reference}});
+  expect(JSON.parse(init.body as string)).toMatchObject({from:'notifications@example.com',to:input.to,html:input.html,headers:{'X-iDerra-Reference':reference}});
   expect(supportsEmailRetryDeduplication()).toBe(false);
  });
  it('rejects a bounced recipient despite an HTTP success',async()=>{

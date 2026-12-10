@@ -1,4 +1,4 @@
--- Real, organization-scoped event and tourism inventory for the internal Hyderra team.
+-- Real, organization-scoped event and tourism inventory for the internal iDerra team.
 
 begin;
 

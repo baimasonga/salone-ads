@@ -3,7 +3,7 @@ import type { FinanceInvoice, FinanceProforma, FinanceReceipt } from './financeA
 const escapeHtml = (value: unknown) => String(value ?? '').replace(/[&<>'"]/g, char => ({ '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;' })[char]!);
 const money = (currency: string, value: number) => `${escapeHtml(currency)} ${value.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const date = (value: string | null) => value ? new Date(value).toLocaleDateString('en-GB') : '—';
-const issuer = escapeHtml(import.meta.env.VITE_HYDERRA_LEGAL_NAME || 'iDerra');
+const issuer = escapeHtml(import.meta.env.VITE_IDERRA_LEGAL_NAME || 'iDerra');
 const contact = escapeHtml(import.meta.env.VITE_MANOHUB_FINANCE_CONTACT || 'iDerra Finance');
 
 function shell(title: string, number: string, customer: string, meta: string, body: string) {

@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: hyderra-production-monitoring
+  group: iderra-production-monitoring
   cancel-in-progress: true
 
 jobs:
