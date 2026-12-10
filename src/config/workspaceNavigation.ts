@@ -13,6 +13,7 @@ import {
   Mail,
   Settings,
   ShieldCheck,
+  ShoppingBag,
   Shield,
   ScanSearch,
   Sparkles,
@@ -50,6 +51,7 @@ export function buildWorkspaceNavigation(context: AccessContext): WorkspaceNavig
         items: [
           { id: 'landing-cms', label: 'Landing Page', icon: Sparkles },
           { id: 'content-cms', label: 'Pages & Editorial', icon: BookOpen },
+          { id: 'merchandise', label: 'Merchandise Store', icon: ShoppingBag },
           { id: 'audience-hub', label: 'Audience & Messaging', icon: Mail },
         ],
       },

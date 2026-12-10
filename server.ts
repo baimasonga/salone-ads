@@ -685,11 +685,17 @@ async function startServer() {
       const { data } = await supabaseAuthClient.from("cms_content")
         .select("content_type, slug, updated_at")
         .order("updated_at", { ascending: false });
+      const { data: products } = await supabaseAuthClient.from("merchandise_products")
+        .select("slug, updated_at")
+        .eq("status", "published")
+        .order("updated_at", { ascending: false });
       const urls = [
         { loc: base, lastmod: null },
         { loc: `${base}/tenders`, lastmod: null },
         { loc: `${base}/adverts`, lastmod: null },
         { loc: `${base}/insights`, lastmod: null },
+        { loc: `${base}/shop`, lastmod: null },
+        ...(products ?? []).map(item => ({ loc: `${base}/shop/${item.slug}`, lastmod: item.updated_at })),
         ...(data ?? []).map(item => ({
           loc: `${base}/${item.content_type === "post" ? "insights" : "pages"}/${item.slug}`,
           lastmod: item.updated_at,

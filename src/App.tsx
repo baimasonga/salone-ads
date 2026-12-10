@@ -54,6 +54,8 @@ const AdvertDetailPage = lazy(() => import('./components/AdvertDetailPage').then
 const AdvertsFeedPage = lazy(() => import('./components/AdvertsFeedPage').then((module) => ({ default: module.AdvertsFeedPage })));
 const UnsubscribePage = lazy(() => import('./components/UnsubscribePage').then((module) => ({ default: module.UnsubscribePage })));
 const InsightsPage = lazy(() => import('./components/InsightsPage').then((module) => ({ default: module.InsightsPage })));
+const ShopPage = lazy(() => import('./components/ShopPage').then((module) => ({ default: module.ShopPage })));
+const ShopProductPage = lazy(() => import('./components/ShopPage').then((module) => ({ default: module.ShopProductPage })));
 const CmsArticlePage = lazy(() => import('./components/CmsArticlePage').then((module) => ({ default: module.CmsArticlePage })));
 
 function CmsPreviewRoute() {
@@ -81,6 +83,8 @@ export default function App() {
         <Route path="/tenders/:slug" element={<TenderDetailPage />} />
         <Route path="/adverts" element={<AdvertsFeedPage />} />
         <Route path="/adverts/:slug" element={<AdvertDetailPage />} />
+        <Route path="/shop" element={<ShopPage />} />
+        <Route path="/shop/:slug" element={<ShopProductPage />} />
         <Route path="/unsubscribe" element={<UnsubscribePage />} />
         <Route path="/insights" element={<InsightsPage />} />
         <Route path="/insights/:slug" element={<CmsArticlePage contentType="post" />} />

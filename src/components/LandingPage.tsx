@@ -313,6 +313,7 @@ export function LandingPage({ onGetStarted, onSignIn }: LandingPageProps) {
           <a href="#mh-opportunities">Find Opportunities</a>
           <a href="#mh-sponsored">Business Adverts</a>
           <a href="#mh-insights">Insights</a>
+          <a href="/shop">Shop</a>
           <a href="#mh-buyers">For Buyers</a>
           <button type="button" className="mh-nav-link" onClick={onSignIn}>Sign In</button>
           <button type="button" className="mh-btn mh-btn-primary" onClick={onGetStarted}>Get Started <ArrowRight size={15} /></button>
@@ -331,6 +332,7 @@ export function LandingPage({ onGetStarted, onSignIn }: LandingPageProps) {
         <a href="#mh-opportunities" onClick={() => setMobileMenuOpen(false)}>Find Opportunities</a>
         <a href="#mh-sponsored" onClick={() => setMobileMenuOpen(false)}>Business Adverts</a>
         <a href="#mh-insights" onClick={() => setMobileMenuOpen(false)}>Insights</a>
+        <a href="/shop" onClick={() => setMobileMenuOpen(false)}>Shop</a>
         <a href="#mh-buyers" onClick={() => setMobileMenuOpen(false)}>For Buyers</a>
         <button type="button" onClick={onSignIn}>Sign In</button>
       </nav>

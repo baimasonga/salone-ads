@@ -48,6 +48,10 @@ const AdministratorControlCentre = lazy(() =>
     .then((module) => ({ default: module.AdministratorControlCentre })),
 );
 
+const MerchandiseWorkspace = lazy(() =>
+  import('../modules/marketing/MerchandiseWorkspace').then((module) => ({ default: module.MerchandiseWorkspace })),
+);
+
 const AccountSecurityPage = lazy(() =>
   import('./AccountSecurityPage').then((module) => ({ default: module.AccountSecurityPage })),
 );
@@ -128,6 +132,10 @@ export function resolveDelegatedWorkspaceRoute({
     );
   }
   if (activeTab === 'landing-cms') return <LandingCmsPage />;
+  if (activeTab === 'merchandise') {
+    if (!isPlatformAdmin) return adminDenied();
+    return <Suspense fallback={<div role="status" className="border-2 border-slate-950 bg-white p-6 text-sm text-slate-600">Loading merchandise…</div>}><MerchandiseWorkspace /></Suspense>;
+  }
   if (activeTab === 'content-cms') return <CmsContentManagerPage isPlatformAdmin={isPlatformAdmin || platformStaffRole === 'editorial'} />;
   if (activeTab === 'audience-subscribers') return <AudienceSubscribersPage />;
   if (activeTab === 'audience-messaging') return <AudienceEmailCampaignsPage />;
